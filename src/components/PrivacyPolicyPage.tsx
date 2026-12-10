@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
               <div>
                 <strong className="text-white block mb-1">B. In-House Mobile Applications:</strong>
                 <span>
-                  Our mobile apps (<em>Alarm Clock - WakeUp AI</em>, <em>Auto Expense Tracker</em>, and <em>AlertZen Notification Alarm</em>) are designed to process data locally on your device. Alarm rules, notification parsing, step counting, and financial logs stay 100% offline and stored on your hardware. We do not upload your personal activity or financial records to external servers.
+                  Our mobile apps (<em>Alarm Clock - WakeUp AI</em>, <em>Auto Expense Tracker</em>, <em>AlertZen Notification Alarm</em>, and <em>Manual Video Camera: Timestamp</em>) are designed to process data locally on your device. Alarm rules, notification parsing, step counting, financial logs, and video recordings stay 100% offline and stored on your hardware. We do not upload your personal activity, financial records, or media to external servers.
                 </span>
               </div>
               <div>

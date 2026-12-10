@@ -74,7 +74,7 @@ export default function TermsPage() {
                 <strong className="text-white">Client Custom Builds:</strong> Upon full payment of project invoices, full ownership of custom code, designs, and intellectual property developed specifically for a client transfers to the client as stipulated in individual service contracts.
               </p>
               <p>
-                <strong className="text-white">WakeUp AI In-House Apps &amp; Brand Assets:</strong> All proprietary software products published directly by WakeUp AI (including <em>Alarm Clock - WakeUp AI</em>, <em>Auto Expense Tracker</em>, and <em>AlertZen Notification Alarm</em>), visual interfaces, trademarks, and logos remain the exclusive intellectual property of WakeUp AI.
+                <strong className="text-white">WakeUp AI In-House Apps &amp; Brand Assets:</strong> All proprietary software products published directly by WakeUp AI (including <em>Alarm Clock - WakeUp AI</em>, <em>Auto Expense Tracker</em>, <em>AlertZen Notification Alarm</em>, and <em>Manual Video Camera: Timestamp</em>), visual interfaces, trademarks, and logos remain the exclusive intellectual property of WakeUp AI.
               </p>
             </div>
           </section>

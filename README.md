@@ -17,6 +17,7 @@ WakeUp AI builds and maintains utilities focused on on-device privacy, automatio
 | **Alarm Clock - WakeUp AI** | Smart wake-up utility featuring QR code verification, step counter missions, on-device AI detection, and math challenges. Designed for heavy sleepers. | [Google Play](https://play.google.com/store/apps/details?id=com.wakeupaiapp.alarmclock) |
 | **Auto Expense Tracker** | 100% offline financial organizer that automatically logs expenses and income through on-device notification parsing with zero bank credentials required. | [Google Play](https://play.google.com/store/apps/details?id=com.expensetracker.wakeupai) |
 | **AlertZen Notification Alarm** | Critical alert manager that turns important notifications into persistent audio alarms, bypassing Silent and Do Not Disturb (DND) modes when urgent. | [Google Play](https://play.google.com/store/apps/details?id=com.alertzennotification.wakeupai) |
+| **Manual Video Camera: Timestamp** | Camera2 manual video recorder with ISO, shutter speed, EV, multi-lens control, live burned-in timestamps up to 4K 60fps, timelapse, and long-duration auto-split recording. | [Google Play](https://play.google.com/store/apps/details?id=com.wakeupai.videocamera.timestamp.videorecorder.camerapro) |
 
 ---
 

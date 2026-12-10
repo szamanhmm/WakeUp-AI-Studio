@@ -76,6 +76,26 @@ const PRODUCTS: ProductItem[] = [
       'Smart Insights & Privacy',
     ],
   },
+  {
+    id: 'prod-videocamera',
+    title: 'Manual Video Camera: Timestamp',
+    subtitle: 'Capture More. Control Better.',
+    description:
+      'Camera2 manual video recorder with ISO, shutter speed, exposure, zoom, and multi-lens controls. Burns live date and time timestamps onto every frame up to 4K 60fps. Built for long recordings with auto-split clips, timelapse, background capture, and screen lock.',
+    category: 'CAMERA & TIMELAPSE',
+    rating: '5 Stars',
+    downloads: '1K+ Downloads',
+    mockupSrc: '/images/app-videocamera.webp',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.wakeupai.videocamera.timestamp.videorecorder.camerapro',
+    accentGradient: 'from-blue-500 via-cyan-400 to-lime-400',
+    glowClass: 'hover:border-lime-400/60 hover:shadow-[0_0_35px_rgba(132,204,22,0.25)]',
+    tags: [
+      'Manual ISO & Shutter',
+      'Live Burned Timestamp',
+      '4K 60fps & Timelapse',
+      'Auto-Split & Background',
+    ],
+  },
 ];
 
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/developer?id=WakeUp+AI';
@@ -110,12 +130,12 @@ export default function Products() {
           </p>
         </div>
 
-        {/* 3 App Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* App Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7">
           {PRODUCTS.map((app) => (
-            <div
+            <article
               key={app.id}
-              className={`group relative rounded-3xl cyber-glass-card p-6 sm:p-8 border border-slate-800/90 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden ${app.glowClass}`}
+              className={`group relative min-w-0 rounded-3xl cyber-glass-card p-6 border border-slate-800/90 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden ${app.glowClass}`}
             >
               {/* Top Accent Gradient Border */}
               <div
@@ -124,11 +144,11 @@ export default function Products() {
 
               <div>
                 {/* App Category & Rating HUD */}
-                <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-[10px] font-bold text-cyan-400 tracking-wider px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-800">
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <span className="font-mono text-[10px] font-bold text-cyan-400 tracking-wider px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-800 leading-tight">
                     {app.category}
                   </span>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-800 text-xs font-mono text-amber-300">
+                  <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-800 text-xs font-mono text-amber-300">
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                     <span>{app.rating}</span>
                   </div>
@@ -239,7 +259,7 @@ export default function Products() {
                 </a>
               </div>
 
-            </div>
+            </article>
           ))}
         </div>
 

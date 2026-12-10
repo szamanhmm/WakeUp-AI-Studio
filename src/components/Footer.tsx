@@ -255,6 +255,17 @@ export default function Footer() {
                   <ExternalLink className="w-2.5 h-2.5 text-slate-500" />
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.wakeupai.videocamera.timestamp.videorecorder.camerapro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-cyan-300 inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Manual Video Camera: Timestamp</span>
+                  <ExternalLink className="w-2.5 h-2.5 text-slate-500" />
+                </a>
+              </li>
               <li className="pt-2 border-t border-slate-800/80">
                 <a
                   href="https://www.linkedin.com/showcase/wakeup-ai"
