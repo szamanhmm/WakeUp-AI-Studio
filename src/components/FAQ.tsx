@@ -60,7 +60,7 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="relative py-24 md:py-32 bg-[#030712] overflow-hidden">
+    <section id="faq" className="cv-auto-section relative py-24 md:py-32 bg-[#030712] overflow-hidden">
       {/* Background Cyber-Ocean Grids & Glow */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-1/2 -right-32 w-96 h-96 bg-cyan-500/10 blur-3xl pointer-events-none rounded-full -translate-y-1/2" />

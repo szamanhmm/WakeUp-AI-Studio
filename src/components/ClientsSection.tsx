@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Briefcase, Sparkles } from 'lucide-react';
 
 export interface ClientItem {
@@ -31,10 +31,31 @@ export const clientLogos: ClientItem[] = [
 ];
 
 export default function ClientsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isSkipped, setIsSkipped] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const handleVisibilityChange = (event: Event) => {
+      const skipped = (event as Event & { skipped?: boolean }).skipped;
+      setIsSkipped(Boolean(skipped));
+    };
+
+    el.addEventListener('contentvisibilityautostatechange', handleVisibilityChange);
+    return () => {
+      el.removeEventListener('contentvisibilityautostatechange', handleVisibilityChange);
+    };
+  }, []);
+
   return (
     <section
       id="portfolio"
-      className="relative py-20 md:py-28 bg-[#01040d] border-t border-b border-slate-800/80 overflow-hidden scroll-mt-20"
+      ref={sectionRef}
+      className={`cv-auto-section relative py-20 md:py-28 bg-[#01040d] border-t border-b border-slate-800/80 overflow-hidden scroll-mt-20 ${
+        isSkipped ? 'is-skipped' : ''
+      }`}
     >
       {/* Anchor alias for #clients so both #portfolio and #clients scroll here */}
       <div id="clients" className="absolute -top-24 pointer-events-none" />

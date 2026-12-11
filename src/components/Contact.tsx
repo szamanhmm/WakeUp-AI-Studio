@@ -171,7 +171,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
+    <section id="contact" className="cv-auto-section relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
       {/* Cyber Glow & Grid Patterns */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-1/4 -right-20 w-[500px] h-[500px] bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />

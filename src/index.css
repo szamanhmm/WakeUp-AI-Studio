@@ -59,6 +59,31 @@
   -webkit-text-fill-color: transparent;
 }
 
+.cyber-dolphin-word {
+  background: linear-gradient(120deg, #38bdf8 0%, #00f5d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: filter 0.25s ease;
+}
+
+.cyber-dolphin-word.is-touched {
+  background: linear-gradient(120deg, #fda4af 0%, #fb7185 55%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(251, 113, 133, 0.85));
+}
+
+.cv-auto-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+.cv-auto-section.is-skipped .animate-scroll {
+  animation-play-state: paused;
+}
+
 /* Cyber Grid Background Pattern */
 .cyber-grid-pattern {
   background-size: 50px 50px;

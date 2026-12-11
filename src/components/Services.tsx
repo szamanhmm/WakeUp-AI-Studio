@@ -117,7 +117,7 @@ const SERVICES: ServiceItem[] = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
+    <section id="services" className="cv-auto-section relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
       {/* Background Cyber-Ocean Grids & Beams */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />

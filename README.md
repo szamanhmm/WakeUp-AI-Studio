@@ -23,7 +23,7 @@ WakeUp AI builds and maintains utilities focused on on-device privacy, automatio
 
 ## Website Features
 
-- **Interactive 3D Constellation Viewport:** Custom WebGL particle canvas ("Cyber-Ocean") built with Three.js and Google Draco 3D geometry compression.
+- **Cyber Dolphin Canvas Hero Animation:** Zero-dependency procedural low-poly dolphin built purely on HTML5 2D Canvas ([Cyber-Dolphin-Canvas](https://github.com/szamanhmm/Cyber-Dolphin-Canvas)). Leaps from the deep ocean stage, flicks its tail against the hero headline, and pauses automatically when off-screen or hidden.
 - **Client-Side SPA Architecture:** Fast routing for studio services, client portfolio, 7-stage engineering process, pricing tiers, and FAQ.
 - **Dedicated Legal & Compliance Infrastructure:** Production policy pages for Google Play data safety disclosures:
   - `/privacy-policy` & `/terms` — General studio policies
@@ -41,7 +41,7 @@ WakeUp AI builds and maintains utilities focused on on-device privacy, automatio
 - **Framework & Language:** [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool:** [Vite 6](https://vitejs.dev/)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/), [Lucide React](https://lucide.dev/)
-- **3D Graphics:** [Three.js](https://threejs.org/), Google Draco WASM Decoder, Motion
+- **Canvas Animation:** Procedural 3D-projected HTML5 2D Canvas (`src/lib/cyberDolphin.ts`)
 - **Hosting:** [Vercel](https://vercel.com/) (configured via `vercel.json` rewrites)
 
 ---
@@ -50,12 +50,13 @@ WakeUp AI builds and maintains utilities focused on on-device privacy, automatio
 
 ```text
 wakeup-ai/
-├── public/                     # Static assets, logos, and Draco WASM decoders
+├── public/                     # Static assets, app posters, and studio logos
 ├── src/
+│   ├── lib/
+│   │   └── cyberDolphin.ts     # Procedural 2D Canvas low-poly dolphin animation
 │   ├── components/             # UI sections and standalone pages
-│   │   ├── cyber-ocean/        # Three.js 3D WebGL particle viewport
 │   │   ├── Header.tsx          # Navigation bar with responsive drawer
-│   │   ├── Hero.tsx            # Studio hero section with interactive 3D HUD
+│   │   ├── Hero.tsx            # Studio hero section with Cyber Dolphin canvas & HUD
 │   │   ├── Products.tsx        # In-house Google Play application catalog
 │   │   ├── Services.tsx        # Core capabilities (Android, iOS, AI, QA)
 │   │   ├── ClientsSection.tsx  # Client projects and portfolio showcase

@@ -101,7 +101,7 @@ export default function Pricing() {
     }, 450);
   };
   return (
-    <section id="pricing" className="relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
+    <section id="pricing" className="cv-auto-section relative py-24 md:py-32 bg-[#02050f] overflow-hidden">
       {/* Background Cyber Glow & Grid */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />

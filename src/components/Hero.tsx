@@ -1,28 +1,74 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   MessageSquare,
   ArrowRight,
   Brain,
   Smartphone,
   Zap,
-  Cpu,
-  Sparkles,
-  ShieldCheck,
-  Activity,
 } from 'lucide-react';
-import CyberOceanCanvas from './CyberOceanCanvas';
+import { createCyberDolphin, type CyberDolphinController } from '../lib/cyberDolphin';
 
 export default function Hero() {
   const [isHovered, setIsHovered] = useState(false);
+  const [tailTouched, setTailTouched] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const targetWordRef = useRef<HTMLSpanElement | null>(null);
+  const dolphinRef = useRef<CyberDolphinController | null>(null);
+
+  useEffect(() => {
+    const container = heroRef.current;
+    if (!container) return;
+
+    const dolphin = createCyberDolphin({
+      container,
+      stageEl: stageRef.current,
+      targetEl: targetWordRef.current,
+      theme: 'dark',
+      loop: true,
+      loopDelayMs: 4000,
+      touchHoldMs: 1000,
+      zIndex: 20,
+      onTargetTouch: (active) => {
+        setTailTouched(active);
+      },
+    });
+    dolphinRef.current = dolphin;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting && !document.hidden) {
+          dolphin.resume();
+        } else {
+          dolphin.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
+    const handleVisibility = () => {
+      if (document.hidden) dolphin.pause();
+      else dolphin.resume();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
+      dolphin.destroy();
+      dolphinRef.current = null;
+    };
+  }, []);
 
   return (
     <section
       id="top"
+      ref={heroRef}
       className="relative min-h-screen flex items-center justify-center pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-[#030712]"
     >
-      {/* Dynamic Cyber-Ocean Canvas Background */}
-      <CyberOceanCanvas />
-
       {/* Cyber Grid Background overlay */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-30 pointer-events-none" />
 
@@ -30,11 +76,11 @@ export default function Hero() {
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-br from-indigo-600/15 via-cyan-500/10 to-transparent blur-3xl pointer-events-none rounded-full" />
       <div className="absolute -bottom-24 -left-24 w-[450px] h-[450px] bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Hero Copy */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+          {/* Left Column: Hero Copy (z-30 sits cleanly above the z-20 dolphin canvas) */}
+          <div className="lg:col-span-7 relative z-30 flex flex-col items-start text-left">
             
             {/* Eyebrow badge with cyber beacon */}
             <div
@@ -65,7 +111,13 @@ export default function Hero() {
             >
               Transforming Ideas into{' '}
               <span className="cyber-ocean-gradient-text drop-shadow-[0_0_20px_rgba(0,245,212,0.3)]">
-                Intelligent Mobile Apps
+                Intelligent Mobile{' '}
+                <span
+                  ref={targetWordRef}
+                  className={`inline-block cyber-dolphin-word ${tailTouched ? 'is-touched' : ''}`}
+                >
+                  Apps
+                </span>
               </span>
             </h1>
 
@@ -127,8 +179,11 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Holographic Cyber-Ocean Orb & Visual HUD construct */}
-          <div className="lg:col-span-5 flex items-center justify-center relative">
+          {/* Right Column: Ocean Stage & Holographic Cyber Core */}
+          <div
+            ref={stageRef}
+            className="lg:col-span-5 relative z-10 flex items-center justify-center min-h-[300px]"
+          >
             <div
               className="relative w-full max-w-[420px] aspect-square flex items-center justify-center"
               onMouseEnter={() => setIsHovered(true)}

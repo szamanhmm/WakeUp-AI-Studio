@@ -83,7 +83,7 @@ export default function Process() {
   };
 
   return (
-    <section id="process" className="relative py-24 md:py-32 bg-[#030712] overflow-hidden">
+    <section id="process" className="cv-auto-section relative py-24 md:py-32 bg-[#030712] overflow-hidden">
       {/* Background glow and subtle cyber grid */}
       <div className="absolute inset-0 cyber-grid-pattern opacity-20 pointer-events-none" />
       <div className="absolute top-1/3 -right-20 w-96 h-96 bg-cyan-500/10 blur-3xl pointer-events-none rounded-full" />
