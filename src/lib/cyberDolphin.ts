@@ -543,7 +543,7 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
     const minX = Ls * 0.35;
 
     P = [
-      { x: sx + st.width * 0.35, y: H + Ls * 0.5, d: 1 },
+      { x: sx + st.width * 0.3, y: Math.min(H + Ls * 0.12, sy + st.height * 0.65), d: 0.9 },
       { x: sx + st.width * 0.05, y: sy + st.height * 0.25, d: 0.55 },
       { x: Math.max(minX, wc.x + Ls * 0.9), y: Math.max(Ls * 0.25, wr.top - Ls * 0.4), d: 0 },
       { x: Math.max(minX, wc.x - Ls * 0.5), y: wr.top + Ls * 0.05, d: 0 },
@@ -551,17 +551,17 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
       { x: wc.x + Ls * 0.5, y: wc.y + Ls * 0.15, d: 0 },
       { x: wc.x + Ls * 1.2, y: wr.top - Ls * 0.05, d: 0 },
       { x: sx + st.width * 0.2, y: sy + st.height * 0.45, d: 0.5 },
-      { x: sx + st.width * 0.4, y: H + Ls * 0.6, d: 1 },
+      { x: sx + st.width * 0.38, y: H + Ls * 0.35, d: 1 },
     ];
     iF = 5;
-    const speed = Ls * 1.15;
+    const speed = Ls * 1.45;
 
     function times() {
-      T = [0.2];
+      T = [0];
       for (let i = 1; i < P.length; i++) {
         const dx = P[i].x - P[i - 1].x;
         const dy = P[i].y - P[i - 1].y;
-        T.push(T[i - 1] + Math.max(0.3, Math.sqrt(dx * dx + dy * dy) / speed));
+        T.push(T[i - 1] + Math.max(0.22, Math.sqrt(dx * dx + dy * dy) / speed));
       }
     }
 
@@ -820,11 +820,11 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
 
     const busy = runT < end + 0.2 || particles.length > 0 || rings.length > 0 || touchUntil > 0;
     if (busy) {
-      raf = requestAnimationFrame(frame);
+      if (!raf) raf = requestAnimationFrame(frame);
     } else {
       ctx.clearRect(0, 0, W, H);
       if (loop && !destroyed && !paused) {
-        loopTimer = window.setTimeout(replay, loopDelayMs);
+        loopTimer = window.setTimeout(() => replay(false), loopDelayMs);
       }
     }
   }
@@ -836,9 +836,11 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
     drawDolphin(pose(T[2]), 0);
   }
 
-  function replay() {
+  function replay(initialEntry = false) {
     if (destroyed) return;
     clearTimeout(loopTimer);
+    cancelAnimationFrame(raf);
+    raf = 0;
     frozenAt = null;
     release();
     touched = false;
@@ -851,9 +853,9 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
       return;
     }
     if (paused) return;
-    runT = 0;
+    runT = initialEntry && T.length > 1 ? T[1] * 0.72 : 0;
     lastNow = performance.now();
-    if (!raf) raf = requestAnimationFrame(frame);
+    frame(lastNow);
   }
 
   function realignOnFontLoad() {
@@ -887,7 +889,7 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
   }
 
   const api: CyberDolphinController = {
-    replay,
+    replay: () => replay(false),
     renderAt(sec: number) {
       if (!ctx) return;
       clearTimeout(loopTimer);
@@ -938,7 +940,7 @@ export function createCyberDolphin(opts: CyberDolphinOptions): CyberDolphinContr
   };
 
   if (opts.autoStart !== false) {
-    replay();
+    replay(true);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(realignOnFontLoad);
     }

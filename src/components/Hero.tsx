@@ -26,7 +26,7 @@ export default function Hero() {
       targetEl: targetWordRef.current,
       theme: 'dark',
       loop: true,
-      loopDelayMs: 4000,
+      loopDelayMs: 3000,
       touchHoldMs: 1000,
       zIndex: 20,
       onTargetTouch: (active) => {
