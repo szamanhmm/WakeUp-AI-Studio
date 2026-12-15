@@ -28,6 +28,7 @@ WakeUp AI builds and maintains utilities focused on on-device privacy, automatio
 - **Dedicated Legal & Compliance Infrastructure:** Production policy pages for Google Play data safety disclosures:
   - `/privacy-policy` & `/terms` — General studio policies
   - `/videocamera/privacy-policy` & `/videocamera/terms` — Compliance portal for camera utilities
+  - `/roadeyedashcam/privacy-policy` & `/roadeyedashcam/terms` — Compliance portal for RoadEye Dash Cam Recorder Pro
 - **Accessibility & Responsive Design:**
   - High-contrast Cyber-Ocean color palette conforming to WCAG AA guidelines
   - Native OS text-scaling support (`<meta name="text-scale" content="scale">`)
@@ -68,7 +69,9 @@ wakeup-ai/
 │   │   ├── TermsPage.tsx       # Studio Terms of Service
 │   │   ├── PrivacyPolicyPage.tsx # Studio Privacy Policy
 │   │   ├── VideoCameraTermsPage.tsx # Manual Video Camera Terms
-│   │   └── VideoCameraPrivacyPolicyPage.tsx # Manual Video Camera Privacy
+│   │   ├── VideoCameraPrivacyPolicyPage.tsx # Manual Video Camera Privacy
+│   │   ├── RoadEyeTermsPage.tsx # RoadEye Dash Cam Terms
+│   │   └── RoadEyePrivacyPolicyPage.tsx # RoadEye Dash Cam Privacy
 │   ├── types/                  # TypeScript interface definitions
 │   ├── App.tsx                 # Route coordinator and skip navigation
 │   ├── main.tsx                # Entry point

@@ -14,6 +14,8 @@ import TermsPage from './components/TermsPage';
 import PrivacyPolicyPage from './components/PrivacyPolicyPage';
 import VideoCameraPrivacyPolicyPage from './components/VideoCameraPrivacyPolicyPage';
 import VideoCameraTermsPage from './components/VideoCameraTermsPage';
+import RoadEyePrivacyPolicyPage from './components/RoadEyePrivacyPolicyPage';
+import RoadEyeTermsPage from './components/RoadEyeTermsPage';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -35,12 +37,18 @@ export default function App() {
   const isPrivacy = normalized === '/privacy-policy' || normalized === '/privacy';
   const isVideoCameraPrivacy = normalized === '/videocamera/privacy-policy';
   const isVideoCameraTerms = normalized === '/videocamera/terms';
+  const isRoadEyePrivacy =
+    normalized === '/roadeyedashcam/privacy-policy' || normalized === '/roadeye/privacy-policy';
+  const isRoadEyeTerms = normalized === '/roadeyedashcam/terms' || normalized === '/roadeye/terms';
+
+  const hasMainHeading =
+    isVideoCameraPrivacy || isVideoCameraTerms || isRoadEyePrivacy || isRoadEyeTerms;
 
   return (
     <div className="min-h-screen bg-[#030712] text-[#eef0fb] selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* Skip Link prior to Header Navigation */}
       <a
-        href={isVideoCameraPrivacy || isVideoCameraTerms ? '#main-heading' : '#main'}
+        href={hasMainHeading ? '#main-heading' : '#main'}
         className="vc-skip-link vc-visually-hidden"
       >
         Skip to main content
@@ -55,6 +63,10 @@ export default function App() {
           <VideoCameraPrivacyPolicyPage />
         ) : isVideoCameraTerms ? (
           <VideoCameraTermsPage />
+        ) : isRoadEyePrivacy ? (
+          <RoadEyePrivacyPolicyPage />
+        ) : isRoadEyeTerms ? (
+          <RoadEyeTermsPage />
         ) : isTerms ? (
           <TermsPage />
         ) : isPrivacy ? (
